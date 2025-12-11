@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCHeck QR Scanner</title>
+
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f5f5f5;
+        padding: 20px;
+    }
+    #reader {
+        width: 300px;
+        margin: auto;
+        margin-top: 20px;
+    }
+    #status {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #0071c5; /* UP Blue */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h2>UCHeck: Student QR Attendance</h2>
+<p>Scan your personal QR code below.</p>
+
+<div id="reader"></div>
+<div id="status">Waiting for QR scan...</div>
+<button id="restart">Restart Scanner</button>
+
+<script>
+const statusBox = document.getElementById("status");
+const restartBtn = document.getElementById("restart");
+
+function showStatus(message, color="green") {
+    statusBox.style.color = color;
+    statusBox.innerHTML = message;
+}
+
+// Replace this with your Apps Script Web App URL
+const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+function sendAttendance(studentId) {
+    fetch(SCRIPT_URL + "?id=" + encodeURIComponent(studentId))
+        .then(response => response.text())
+        .then(data => showStatus(data, "green"))
+        .catch(err => showStatus("Error sending attendance ❌", "red"));
+}
+
+// QR scan success
+function onScanSuccess(decodedText, decodedResult) {
+    showStatus("QR Detected: " + decodedText, "blue");
+    html5QrCode.stop().then(() => {
+        sendAttendance(decodedText);
+    }).catch(err => console.error(err));
+}
+
+// QR scan failure (ignore)
+function onScanFailure(error) { }
+
+// Initialize scanner
+const html5QrCode = new Html5Qrcode("reader");
+html5QrCode.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+    onScanSuccess,
+    onScanFailure
+).catch(err => showStatus("Camera not accessible ❌", "red"));
+
+// Restart scanner button
+restartBtn.onclick = () => {
+    html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+        onScanSuccess,
+        onScanFailure
+    ).catch(err => showStatus("Camera not accessible ❌", "red"));
+};
+</script>
+
+</body>
+</html>
