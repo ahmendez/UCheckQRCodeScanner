@@ -56,7 +56,7 @@ function showStatus(message, color="green") {
 }
 
 // Replace this with your Apps Script Web App URL
-const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/u/0/home/projects/1xJ1j14yuN_A-M2Mmss-3Xw8yurB-27M8UnAl2YTrzIwc2gQkck0igEkI/edit?fbclid=IwY2xjawOnMiZleHRuA2FlbQIxMABicmlkETFnQzBhb1Q1OTJNSEFzMmJyc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHnT1minJfRdYZlcRP404J2o8Ywq2fhcW3naXJs6chDfgFfWCjXs0MgyOh2cZ_aem_jJ0D5QOAc8Wju-gcKXRfqQ&aaac=true&pli=1https://script.google.com/u/0/home/projects/1xJ1j14yuN_A-M2Mmss-3Xw8yurB-27M8UnAl2YTrzIwc2gQkck0igEkI/edit?fbclid=IwY2xjawOnMiZleHRuA2FlbQIxMABicmlkETFnQzBhb1Q1OTJNSEFzMmJyc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHnT1minJfRdYZlcRP404J2o8Ywq2fhcW3naXJs6chDfgFfWCjXs0MgyOh2cZ_aem_jJ0D5QOAc8Wju-gcKXRfqQ&aaac=true&pli=1";
 
 function sendAttendance(studentId) {
     fetch(SCRIPT_URL + "?id=" + encodeURIComponent(studentId))
